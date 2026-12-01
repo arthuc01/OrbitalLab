@@ -21,3 +21,8 @@ Ethene eigenvalues −1,+1; butadiene −1.618,−0.618,+0.618,+1.618; benzene �
 General structure editor and SMILES validation, conformer generation, live browser QM engine, full orbital energies and multi-orbital datasets, browser regression tests.
 
 3Dmol.js: https://3dmol.org/ .
+
+## Live RHF integration (experimental)
+The Live RHF mode accepts XYZ in Angstrom, integer charge, closed-shell multiplicity 1, 2–20 atoms H–Ne, STO-3G or 6-31G. Fixed input geometry, not optimized. GANSU Lite SCF runs in a dedicated worker using its JS backend. Results are accepted only after an explicit convergence message. Molden coefficients are evaluated using normalized Cartesian s/p Gaussian functions on a 0.30 bohr grid. Orbital gaps are not excitation energies. The current grid evaluator and browser integration have not yet been independently validated. General SMILES and geometry generation remain pending.
+
+Vendored worker and basis files originate from https://github.com/Yasuaki-Ito/GANSU-Lite/tree/58237bc616e9795f393b3d5272805ecef6d377ad ; BSD-3-Clause licence in vendor/GANSU-LICENSE.txt. Citation: Ito et al., SoftwareX 36 (2026) 103046, https://doi.org/10.1016/j.softx.2026.103046.
