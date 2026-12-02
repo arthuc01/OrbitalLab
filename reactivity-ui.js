@@ -5,7 +5,7 @@ function stopReactivityWorker(){reactivityRequest++;if(reactivityWorker)reactivi
 function removeReactivityLabels(){for(const l of reactivityLabels)viewer.removeLabel(l);reactivityLabels=[];}
 function setFieldKind(kind){
  const iso=$('iso');
- if(activeField==='orbital'&&kind!=='orbital'){orbitalThreshold=+iso.value;orbitalRepresentation=$('orbitalStyle').value;orbitalOpacity=$('opacity').value;$('orbitalStyle').value='transparent';$('opacity').value='.55';}
+ if(activeField==='orbital'&&kind!=='orbital'){orbitalThreshold=+iso.value;orbitalRepresentation=$('orbitalStyle').value;orbitalOpacity=$('opacity').value;$('orbitalStyle').value='transparent';$('opacity').value='.80';}
  if(kind==='orbital'&&activeField!=='orbital'){iso.min='.005';iso.max='.15';iso.step='.005';iso.value=orbitalThreshold;$('orbitalStyle').value=orbitalRepresentation;$('opacity').value=orbitalOpacity;}
  activeField=kind;
  $('isoLabel').textContent=kind==='orbital'?'Isosurface threshold':'Density isosurface (e/bohr³)';
