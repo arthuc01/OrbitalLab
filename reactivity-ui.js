@@ -13,10 +13,10 @@ function setFieldKind(kind){
 }
 function resetReactivity(){
  stopReactivityWorker();reactivityCache=null;reactivityView=null;removeReactivityLabels();setFieldKind('orbital');
- $('resultTabs').hidden=true;$('reactivityPanel').hidden=true;$('levels').hidden=false;$('atomNumbers').checked=false;$('reactivityDetails').open=false;$('reactivityRows').replaceChildren();
+ $('resultTabs').hidden=true;$('reactivityPanel').hidden=true;$('reactivitySelector').hidden=true;$('levels').hidden=false;$('atomNumbers').checked=false;$('reactivityDetails').open=false;$('reactivityRows').replaceChildren();
 }
 function orbitalResultReady(){
- stopReactivityWorker();removeReactivityLabels();setFieldKind('orbital');$('resultTabs').hidden=false;$('reactivityPanel').hidden=true;$('levels').hidden=false;$('orbitalsTab').classList.add('selected');$('reactivityTab').classList.remove('selected');
+ stopReactivityWorker();removeReactivityLabels();setFieldKind('orbital');$('resultTabs').hidden=false;$('reactivityPanel').hidden=true;$('reactivitySelector').hidden=true;$('levels').hidden=false;$('orbitalsTab').classList.add('selected');$('reactivityTab').classList.remove('selected');
 }
 function densityCube(q,g,kind){
  const a=q.atoms,values=g[kind],out=['OrbitalLab frozen frontier density',kind+' e/bohr^3',a.length+' '+g.lo.join(' '),...g.N.map((n,i)=>n+' '+[0,1,2].map(j=>i===j?g.step:0).join(' ')),...a.map(p=>p.Z+' 0 '+p.r.join(' '))];
@@ -47,7 +47,7 @@ function showReactivityData(g,q,kind){
 }
 function enterReactivity(){
  if(!qmResult)return;
- $('orbitalsTab').classList.remove('selected');$('reactivityTab').classList.add('selected');$('reactivityPanel').hidden=false;$('levels').hidden=true;
+ $('orbitalsTab').classList.remove('selected');$('reactivityTab').classList.add('selected');$('reactivityPanel').hidden=false;$('reactivitySelector').hidden=false;$('levels').hidden=true;
  reactivityView=viewer.getView();
  const kind=$('reactivityKind').value;
  if(activeField==='orbital'){setFieldKind(kind);$('iso').min='.00001';$('iso').max='.2';$('iso').step='.00001';$('iso').value='.0025';volume=null;render(false);}
