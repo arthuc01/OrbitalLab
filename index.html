@@ -10,6 +10,6 @@ for(const src of ['https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js',
 try{await load(src);if(typeof window.$3Dmol?.createViewer==='function'&&typeof window.$3Dmol?.VolumeData==='function')break}catch(e){console.warn(e)}
 }
 if(typeof window.$3Dmol?.createViewer!=='function'||typeof window.$3Dmol?.VolumeData!=='function'){status.textContent='Unable to load 3Dmol.js from any of three mirrors. Check network or content-blocking settings, then reload.';return}
-try{for(const src of ['app.js','qm-grid.js','reactivity-ui.js','qm-live.js','structure-input.js'])await load(src+'?v=20261202d');if(!viewer)throw Error('WebGL viewer initialization failed');}catch(e){status.textContent='Application initialization failed: '+e.message;console.error(e)}
+try{for(const src of ['app.js','qm-grid.js','reactivity-ui.js','qm-live.js','structure-input.js'])await load(src+'?v=20261202e');if(!viewer)throw Error('WebGL viewer initialization failed');}catch(e){status.textContent='Application initialization failed: '+e.message;console.error(e)}
 })();
 </script></html>
