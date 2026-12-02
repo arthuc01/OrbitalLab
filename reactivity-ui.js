@@ -50,8 +50,8 @@ function enterReactivity(){
  $('orbitalsTab').classList.remove('selected');$('reactivityTab').classList.add('selected');$('reactivityPanel').hidden=false;$('levels').hidden=true;
  reactivityView=viewer.getView();
  const kind=$('reactivityKind').value;
- if(activeField==='orbital'){setFieldKind(kind);$('iso').value='.0025';volume=null;render(false);}
- else setFieldKind(kind);
+ if(activeField==='orbital'){setFieldKind(kind);$('iso').min='.00001';$('iso').max='.2';$('iso').step='.00001';$('iso').value='.0025';volume=null;render(false);}
+ else {setFieldKind(kind);volume=null;render(false);}
  const q=qmResult,quality=+$('quality').value;
  if(reactivityCache?.q===q&&reactivityCache.quality===quality){showReactivityData(reactivityCache.g,q,kind);return;}
  stopReactivityWorker();const request=reactivityRequest;
